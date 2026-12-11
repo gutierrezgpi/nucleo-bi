@@ -1238,3 +1238,15 @@ footer strong {
 :root[data-theme="dark"] footer {
     background: var(--surface);
 }
+/* Links para a Política de Privacidade */
+.privacy-note a,
+footer a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.privacy-note a:hover,
+footer a:hover {
+    color: var(--primary-hover);
+}
