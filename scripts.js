@@ -22,6 +22,19 @@ const SURVEY_CONFIG = {
     apiEndpoint: ""     // Ex: "/api/pesquisa"
 };
 
+// Contagem de visitas própria: sem cookies e sem identificar quem visita
+fetch("https://gutierrezasd.pythonanywhere.com/coletar", {
+    method: "POST",
+    keepalive: true,
+    credentials: "omit",
+    body: JSON.stringify({
+        pagina: location.pathname,
+        referrer: document.referrer,
+        parametros: location.search,
+        tela: screen.width + "x" + screen.height
+    })
+}).catch(() => {});
+
 // Alternância de tema claro / escuro
 const themeToggle = document.getElementById("theme-toggle");
 const root = document.documentElement;
@@ -170,3 +183,4 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
 }
+
